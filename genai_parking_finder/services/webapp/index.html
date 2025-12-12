@@ -1,0 +1,33 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GenAI Parking Finder</title>
+  <style>
+    body{font-family:system-ui, Arial, sans-serif; margin:20px;}
+    .card{border:1px solid #ddd; padding:12px; border-radius:8px; margin-bottom:10px;}
+    .free{color:#2e7d32} .occupied{color:#c62828}
+  </style>
+</head>
+<body>
+  <h1>GenAI Parking Finder (Demo)</h1>
+  <div id="output">Loading...</div>
+  <script>
+    async function load() {
+      const res = await fetch('http://localhost:8000/availability?facility_id=lot_A');
+      const data = await res.json();
+      const div = document.getElementById('output');
+      div.innerHTML = `<h3>Facility: ${data.facility_id}</h3>`;
+      data.available.forEach(s => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `<b>${s.slot_id}</b> - <span class="${s.status}">${s.status}</span> (conf ${Math.round(s.confidence*100)}%)`;
+        div.appendChild(el);
+      })
+    }
+    load();
+  </script>
+</body>
+</html>
